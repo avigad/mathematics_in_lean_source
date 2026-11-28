@@ -260,10 +260,10 @@ theorem ne_one_iff_exists_prime_dvd : ∀ {n}, n ≠ 1 ↔ ∃ p : ℕ, p.Prime 
 The line ``rw [ne_one_iff_exists_prime_dvd] at this`` is like a magic trick: we are using
 the very theorem we are proving in its own proof.
 What makes it work is that the inductive call is instantiated at ``m``,
-the current case is ``n + 2``, and the context has ``m < n + 2``.
+the current case is ``n + 2``, and the context has ``m ∣ n + 2``.
 Lean can find the hypothesis and use it to show that the induction is well-founded.
 Lean is pretty good at figuring out what is decreasing; in this case, the choice of
-``n`` in the statement of the theorem and the less-than relation is obvious.
+``n`` in the statement of the theorem and the divisibility relation is obvious.
 In more complicated cases, Lean provides mechanisms to provide this information
 explicitly. See the section on `well-founded recursion <https://lean-lang.org/doc/reference/latest//Definitions/Recursive-Definitions/#well-founded-recursion>`_ in the Lean Reference Manual.
 
