@@ -1,288 +1,72 @@
+# Mathematics in Lean 한국어 번역
 
-Mathematics in Lean Source
-==========================
+[한국어 교재 읽기](https://pseudo-lab.github.io/mathematics_in_lean_source_ko/) · [영어 원문 읽기](https://leanprover-community.github.io/mathematics_in_lean/) · [원본 저장소](https://github.com/avigad/mathematics_in_lean_source)
 
-This repository is used to generate the textbook and user repository for
-[Mathematics in Lean](https://leanprover-community.github.io/mathematics_in_lean/).
+가짜연구소(PseudoLab) 13기 **LeanAgent** 팀이 진행하는 *Mathematics in Lean* 한국어 번역 프로젝트입니다.
 
-Our build process applies rudimentary scripts to marked up Lean files to generate
-- source files for the textbook,
-- Lean exercise files, and
-- Lean solution files,
+원본 교재의 저자는 **Jeremy Avigad와 Patrick Massot**입니다. 이 저장소는 원본을 포크해 한국어 번역본을 별도 사이트로 제공합니다.
 
-and put them all in the right places.
+번역이 진행 중이며, 미번역 부분은 영어로 표시됩니다. 오역과 수정 제안은 [이슈](https://github.com/Pseudo-Lab/mathematics_in_lean_source_ko/issues)에 남겨 주세요.
 
-We use [Sphinx](https://www.sphinx-doc.org/en/master/)
- and the [Read the Docs theme](https://sphinx-rtd-theme.readthedocs.io/en/stable/) to generate
- the HTML and PDF versions of the textbook.
+## 기여
 
-Finally, we use another script to deploy the contents to the
-[user repository](https://github.com/leanprover-community/mathematics_in_lean).
+1. 이슈에서 작업 범위를 확인합니다.
+2. `master`에서 작업 브랜치를 만듭니다. 예: `translate/ch02-s01`.
+3. 번역 후 로컬 빌드로 문서 표시를 확인합니다.
+4. 이 저장소의 `master`를 대상으로 PR을 작성합니다.
+5. 다른 기여자의 원문 대조와 용어 검토를 거쳐 병합합니다.
 
+PR에는 번역 범위와 검토가 필요한 표현을 적어 주세요. 번역과 빌드·배포 설정 변경은 별도 PR로 나눕니다.
 
-Setup
------
+## 번역 기준
 
-To edit the Lean files, you need to have Lean, github, and friends installed.
-See the instructions on the [Lean community web pages](https://leanprover-community.github.io/) .
-In particular, don't forget to use
+- 원문의 수학적 의미를 유지합니다.
+- Lean 코드, 식별자, 정리·전술 이름, 수식은 유지합니다. 코드 수정은 별도로 제안합니다.
+- 용어를 일관되게 사용하고, 이견이 있는 표현은 PR에서 논의합니다.
+- `TEXT`, `QUOTE`, `TAG`, `EXAMPLES`, `SOLUTIONS` 등 문서 생성용 마크업과 링크·참조 대상을 유지합니다.
+- 제목을 번역할 때는 reStructuredText의 밑줄 구분선도 제목 길이에 맞춰 확인합니다.
+
+## 저장소 구조
+
+| 경로 | 역할 |
+| --- | --- |
+| `MIL/` | 장별 교재 본문과 Lean 예제 |
+| `sphinx_source/` | 교재 사이트 설정과 공통 자료 |
+| `scripts/` | 교재·실습 파일 생성 도구 |
+| `user_repo_source/` | 생성되는 실습용 저장소의 공통 자료 |
+| `docs/upstream-readme.md` | 원본 영문 README 보관본 |
+
+각 절의 `.lean` 파일에 있는 `/- TEXT:` 블록의 설명문과 자연어 주석을 번역합니다. 장·절 제목도 해당 `.rst` 또는 `.lean` 파일에서 수정합니다. 기존 파일 경로는 유지합니다.
+
+`source/`, `build/`, `user_repo/`는 빌드 과정에서 생성됩니다. 이 폴더의 파일을 직접 번역하지 않습니다.
+
+## 로컬 빌드
+
+Python 3와 `make`가 설치된 환경에서 실행합니다. 다음 명령은 macOS와 Linux 기준입니다.
+
+```bash
+git clone https://github.com/Pseudo-Lab/mathematics_in_lean_source_ko.git
+cd mathematics_in_lean_source_ko
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r scripts/requirements.txt
+make html
+python -m http.server 8000 --bind 127.0.0.1 --directory build/html
 ```
-lake exe cache get
-```
-after fetching this repository to get the compiled version of Mathlib.
 
-To build the textbook, you need to have
-[Sphinx and ReadTheDocs](https://sphinx-rtd-tutorial.readthedocs.io/en/latest/install.html)
-installed, as well as the Python `regex` package.
-Ideally, `pip install -r scripts/requirements.txt` should suffice.
+서버 실행 후 [http://localhost:8000/](http://localhost:8000/)에 접속합니다. 서버 종료는 `Ctrl+C`입니다.
 
+수정 후 가상환경이 활성화된 다른 터미널에서 `make html`을 다시 실행하고 브라우저를 새로고침합니다. HTML 생성에는 Lean 설치가 필요하지 않습니다. Lean 예제·증명 검증은 [원본 개발 안내](docs/upstream-readme.md)를 참고하세요.
 
-Overview
---------
+## 배포
 
-The Lean source files are in the `MIL` directory. There is a folder for each chapter, the
-name of which begins with the letter `C` and the chapter number.
-The scripts sort the chapters and ignore folders that do not begin with `C`.
+`master`에 병합하면 GitHub Actions가 교재를 생성해 GitHub Pages에 배포합니다. 실행 결과는 [Actions](https://github.com/Pseudo-Lab/mathematics_in_lean_source_ko/actions)에서 확인합니다.
 
-Each folder should contain an `.rst` file with the same name, which has the chapter header
-for Sphinx. Each folder also has a Lean source file for each section,
-the name of which begins with `S` and the section number.
-The scripts ignore Lean files that do not begin with `S`.
-The markup that is used to generate the content is described below.
+## 출처와 라이선스
 
-The folder `sphinx_source` contains files that are automatically added to a generated folder
-called `source`, which is used by Sphinx.
-It includes, in particular, a folder for any figures you want to use in the textbook.
+- 원본 교재: *Mathematics in Lean* — Jeremy Avigad, Patrick Massot
+- 한국어 번역: 가짜연구소(PseudoLab) 13기 LeanAgent 팀 및 기여자
+- 저장소 라이선스: [LICENSE](LICENSE)
+- 원본 교재 본문의 라이선스 표기: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — [교재 설정](sphinx_source/conf.py) 참조
 
-The folder `user_repo_source` contains files that are automatically added to a generated
-folder called `user_repo`, which is used to build the user repository.
-It includes, in particular, the `README` file for that repository.
-
-
-Build
------
-
-Running `scripts/mkall.py` does the following:
-- It creates and initializes a `source` directory, for use by Sphinx.
-- It creates and initializes a `user_repo` directory with files that will be
-  deployed to the user repository.
-- It updates the file `MIL.lean` to match the contents of the `MIL` folder.
-
-With the `source` directory in place, you can use `make html` and `make latexpdf` to
-call Sphinx to build the HTML and PDF versions of the book, respectively.
-Sphinx puts these in a generated `build` directory.
-
-Running `scripts/deploy.sh leanprover-community mathematics_in_lean` calls all three of the
-previous scripts, copies the HTML and PDF versions of the book to `user_repo`,
-and deploys the user repository to the github repository `leanprover-community/mathematics_in_lean`.
-You can deploy to another destination for testing.
-
-Running `scripts/clean.py` deletes the `source`, `user_repo`, and `build` directories.
-
-
-Markup
-------
-
-The Lean files in the `MIL` folder generate three types of files:
-- Source files for the Sphinx textbook.
-- Files with examples (and exercises) for the user repository.
-- Files with solutions for the user repository.
-A line of text from the Lean file may go to any combination of these destinations simultaneously,
-or nowhere at all, as determined by simple markup directives in the file.
-
-When `scripts/mkall.py` starts processing a file,
-it sends output to both the associated examples file and the associated solutions file by default.
-This makes sense, for example, for the import lines.
-
-The following markup specifies material for the textbook:
-```
-/- TEXT:
-Stuff for the textbook goes here.
-TEXT. -/
-```
-The lines between the comments are sent only to the associated Sphinx source file.
-
-After the line `TEXT. -/`, by default, lines of text are sent only to the
-examples file.
-You can replace the last line with `EXAMPLES: -/`, which has the same effect,
-`SOLUTIONS: -/` to send the lines to the solutions file,
-`BOTH: -/` to send the lines to the both files,
-or `OMIT: -/` to send the lines to neither.
-
-You can subsequently modify the behavior with the additional comment lines
-`-- EXAMPLES:`, `-- SOLUTIONS:`, `-- BOTH:`, and `-- OMIT:`.
-The behavior stays in effect until another directive changes it.
-
-While the script is processing lines of Lean code, you can specify that a sequence of lines
-should be added to the textbook as a block quote by enclosing it as follows:
-```
--- QUOTE:
-example : 1 + 1 = 2 := by rfl
--- QUOTE.
-```
-Note the use of the period to mark the end of the quote.
-
-In such a quote block, any lines that are designated to go only to the solutions file are not
-included in the quote. Thus you can only quote lines that are sent to the examples file,
-sent to both the examples and solutions files, or omitted from both.
-The behavior of the `QUOTE` directives is otherwise independent of the behavior of the
-`EXAMPLES`, `SOLUTIONS`, `BOTH`, and `OMIT` directives.
-For example, you can switch output from the examples file to both the examples and solutions
-file in the middle of a quote.
-It doesn't make a difference whether one of the latter directives occurs just before or
-just after a `QUOTE` directive.
-
-You can also use `/- EXAMPLES:`, `/- SOLUTIONS:`, `/- BOTH:`, and `/- OMIT:` to put text
-in a block comment that is sent to one of the files accordingly.
-This provides a handy way to specify a `sorry` in an examples file
-that is replaced by a solution in the solution file.
-Here's an example of how these are used:
-```
-/- TEXT:
-Here is an example of the way that ``rintro`` is used:
-TEXT. -/
--- QUOTE:
-example : s ∩ (t ∪ u) ⊆ s ∩ t ∪ s ∩ u := by
-  rintro x ⟨xs, xt | xu⟩
-  · left; exact ⟨xs, xt⟩
-  · right; exact ⟨xs, xu⟩
--- QUOTE.
-
-/- TEXT:
-As an exercise, try proving the other inclusion:
-BOTH: -/
--- QUOTE:
-theorem foo : s ∩ t ∪ s ∩ u ⊆ s ∩ (t ∪ u) := by
-/- EXAMPLES:
-  sorry
-SOLUTIONS: -/
-  rintro x (⟨xs, xt⟩ | ⟨xs, xu⟩)
-  · use xs; left; exact xt
-  · use xs; right; exact xu
--- QUOTE.
-
-```
-The second text block represents a common idiom for presenting exercises:
-after the textbook prose, a `theorem` or `example` line is sent to both the examples
-and the solutions file.
-The examples file contains only a `sorry`, whereas the solutions file contains the full solution.
-The solution is checked by Lean in the source file, but it is not included in the quote.
-
-Note also the useful convention that if a blank line is needed in the examples or
-solutions file, it is specified *after* the relevant segment, so that the next
-time output is enabled no blank line is needed.
-So, in the example above, there is no blank line before or after `-- QUOTE:`
-because we assume that prior input has already inserted a blank line,
-but there is a blank line after `-- QUOTE.`
-
-It is common to use sections to declare and scope variables in the examples and solutions
-files, but to omit the section commands from quote.
-Thus you might use the following pattern:
-```
-/- TEXT:
-Here is an example of the way that ``rintro`` is used:
-BOTH: -/
-section
-variable (s t u : Set α)
-
--- EXAMPLES:
--- QUOTE:
-example : s ∩ (t ∪ u) ⊆ s ∩ t ∪ s ∩ u := by
-  rintro x ⟨xs, xt | xu⟩
-  · left; exact ⟨xs, xt⟩
-  · right; exact ⟨xs, xu⟩
--- QUOTE.
-
-```
-Just make sure that, later in the file, the matching `end` and a blank line after are sent to
-both outputs.
-
-The weird pair of characters `αα` in a Lean input file is simply deleted from any
-output produced by the script.
-This is a little hack that allows you to produce the same identifier in the examples
-and solutions files. For example, the exercise above could have been written
-as follows:
-```
-/- TEXT:
-As an exercise, try proving the other inclusion:
-EXAMPLES: -/
--- QUOTE:
-theorem foo : s ∩ t ∪ s ∩ u ⊆ s ∩ (t ∪ u) := by
-  sorry
--- QUOTE.
-
--- SOLUTIONS:
-theorem fooαα : s ∩ t ∪ s ∩ u ⊆ s ∩ (t ∪ u) := by
-  rintro x (⟨xs, xt⟩ | ⟨xs, xu⟩)
-  · use xs; left; exact xt
-  · use xs; right; exact xu
-
-```
-The theorem is named `foo` in both the examples and the solutions, but Lean doesn't
-complain about a duplicate identifier in the source file.
-
-Finally, there is a mechanism that allows you to quote any part of the file
-in the textbook, before or after it appears in the Lean source file.
-This can be used, for example, to present a long proof and then refer back to parts of it.
-Encode the lines you want to quote with a pair of tags:
-```
-theorem foo : s ∩ t ∪ s ∩ u ⊆ s ∩ (t ∪ u) := by
--- TAG: my_tag
-  rintro x (⟨xs, xt⟩ | ⟨xs, xu⟩)
-  · use xs; left; exact xt
-  · use xs; right; exact xu
--- TAG: end
-```
-The first tag can have any label you want in place of `my_tag`, whereas the second should
-be exactly as shown. Adding the line
-```
--- LITERALINCLUDE: my_tag
-```
-in the middle of a text block anywhere in the file will insert the tagged text as a
-block quote in the textbook,
-using a Sphinx directive that is designed for exactly that purpose.
-
-
-Testing
--------
-
-After running `scripts/mkall.py`, you can use `lake build` to compile all the lean source files.
-This will print all the output generated by `#check`, `#eval`, and other commands found in the
-source files, as well as a warning for each `sorry`, and so on. Scanning the output provides
-a way to detect whether all the definitions, theorems, and proofs are well formed.
-This does not, however, confirm that the examples files and solutions files that are generated
-from the lean source files are well formed.
-
-To test the examples, use `scripts/examples_test.py`.
-This compiles all the lean source files as with `scripts/mkall.py`,
-but then it copies the Lean files from `user_repo` into a folder `MIL/Test` and
-constructs `MIL.lean` to import each of those.
-Use `lake build` to compile them.
-
-Similarly, use `scripts/solutions_test.py` followed by `lake build` to test all the solutions files.
-
-Use `scripts/clean_test.py` to remove the directory `MIL/Test` and restore `MIL.lean` to import the
-Lean source files.
-
-
-Processing one section
-----------------------
-
-Instead of building everything, you can test build a single section with `scripts/mksection.py`.
-For example,
-```
-  scripts/mksection.py C03_Logic S02_The_Existential_Quantifier
-```
-creates the examples file, the solutions file, and the Sphinx restructured text file
-for the section indicated.
-
-
-How to contribute
------------------
-
-The textbook is still a work in progress, but feedback and corrections are welcome.
-You can open a pull request,
-find us on the [Lean Zulip channel](https://leanprover.zulipchat.com/),
-or contact us by email.
-Please contact us before making a pull request for substantial expository or stylistic
-changes.
+원본의 저작권·라이선스 표기를 유지하며, 한국어 번역으로 변경한 부분과 원저자를 구분해 안내합니다. 원본의 빌드·마크업·테스트에 관한 자세한 설명은 [원본 영문 README](docs/upstream-readme.md)를 참고하세요.
