@@ -108,7 +108,7 @@ example [Monoid M] (N : Submonoid₁ M) : Monoid N where
 /- TEXT:
 
 In order to apply lemmas about submonoids to subgroups or subrings, we need a class, just
-like for morphisms. Note this class take a ``SetLike`` instance as a parameter so it does not need
+like for morphisms. Note this class takes a ``SetLike`` instance as a parameter so it does not need
 a carrier field and can use the membership notation in its fields.
 BOTH: -/
 
@@ -197,7 +197,7 @@ emphasizing the anecdotal fact that elements of ``E ⊔ F`` can be written as a 
 smallest vector subspace containing both ``E`` and ``F``.
 
 Our last topic for this chapter is that of quotients. Again we want to explain how
-convenient notation are built and code duplication is avoided in Mathlib. Here the main device
+convenient notation is built and how code duplication is avoided in Mathlib. Here the main device
 is the ``HasQuotient`` class which allows notations like ``M ⧸ N``. Beware the quotient symbol
 ``⧸`` is a special unicode character, not a regular ASCII division symbol.
 

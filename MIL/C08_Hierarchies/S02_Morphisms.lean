@@ -159,7 +159,7 @@ monoid instance in the database. If you are curious to see the effect of such an
 can type ``set_option synthInstance.checkSynthOrder false in`` on top of the above declaration,
 replace ``def badInst`` with ``instance``, and look for random failures in this file.
 
-Here the solution is easy, we need to tell Lean to first search what is ``F`` and then deduce ``M``
+Here the solution is easy, we need to tell Lean to first search for what ``F`` is and then deduce ``M``
 and ``N``. This is done using the ``outParam`` function. This function is defined as the identity
 function, but is still recognized by the type class machinery and triggers the desired behavior.
 Hence we can retry defining our class, paying attention to the ``outParam`` function:
