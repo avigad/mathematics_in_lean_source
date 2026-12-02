@@ -568,7 +568,7 @@ instance : OrderedCommMonoid₁ ℕ where
 
 
 We now want to discuss algebraic structures involving several types. The prime example
-is modules over rings. If you don't know what is a module, you can pretend it means vector space
+is modules over rings. If you don't know what a module is, you can pretend it means vector space
 and think that all our rings are fields. Those structures are commutative additive groups
 equipped with a scalar multiplication by elements of some ring.
 
@@ -585,7 +585,7 @@ infixr:73 " • " => SMul₃.smul
 -- QUOTE.
 
 /- TEXT:
-Then we can define modules (again think about vector spaces if you don't know what is a module).
+Then we can define modules (again think about vector spaces if you don't know what a module is).
 BOTH: -/
 
 -- QUOTE:
@@ -630,7 +630,7 @@ instance selfModule (R : Type) [Ring₃ R] : Module₁ R R where
   smul_add := Ring₃.left_distrib
 -- QUOTE.
 /- TEXT:
-As a second example, every abelian group is a module over ``ℤ`` (this is one of the reason to
+As a second example, every abelian group is a module over ``ℤ`` (this is one of the reasons to
 generalize the theory of vector spaces by allowing non-invertible scalars). First one can define
 scalar multiplication by a natural number for any type equipped with a zero and an addition:
 ``n • a`` is defined as ``a + ⋯ + a`` where ``a`` appears ``n`` times. Then this is extended

@@ -424,7 +424,7 @@ end exercises
 
 /- TEXT:
 Let us finish this introduction to subgroups in Mathlib with two very classical results.
-Lagrange theorem states the cardinality of a subgroup of a finite group divides the cardinality of
+Lagrange's theorem states the cardinality of a subgroup of a finite group divides the cardinality of
 the group. Sylow's first theorem is a famous partial converse to Lagrange's theorem.
 
 While this corner of Mathlib is partly set up to allow computation, we can tell
