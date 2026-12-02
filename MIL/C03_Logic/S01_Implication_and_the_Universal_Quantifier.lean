@@ -284,7 +284,7 @@ end
 
 /- TEXT:
 You have already seen square brackets like these in
-Section :numref:`proving_identities_in_algebraic_structures`,
+:numref:`proving_identities_in_algebraic_structures`,
 though we still haven't explained what they mean.
 For concreteness, we will stick to the real numbers
 for most of our examples,
