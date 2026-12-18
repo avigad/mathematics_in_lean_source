@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Topology.Baire.CompleteMetrizable
 
 
 open Set Filter
@@ -102,7 +103,7 @@ EXAMPLES: -/
 -- QUOTE:
 example (𝕜 : Type*) [NontriviallyNormedField 𝕜] (E : Type*) [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] : CompleteSpace E :=
-  FiniteDimensional.complete 𝕜 E
+  FiniteDimensional.completeSpace 𝕜 E
 -- QUOTE.
 
 end
@@ -340,7 +341,7 @@ EXAMPLES: -/
 example {𝕂 : Type*} [RCLike 𝕂] {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕂 E] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace 𝕂 F] {f : E → F} {x : E} {n : WithTop ℕ∞}
     (hf : ContDiffAt 𝕂 n f x) (hn : 1 ≤ n) : HasStrictFDerivAt f (fderiv 𝕂 f x) x :=
-  hf.hasStrictFDerivAt (zero_lt_one.trans_le hn).ne'
+  hf.hasStrictFDerivAt_fderiv (zero_lt_one.trans_le hn).ne'
 -- QUOTE.
 
 /- TEXT:
